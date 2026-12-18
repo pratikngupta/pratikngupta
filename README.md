@@ -59,10 +59,15 @@ Autonomous VTOL mission system with PX4 flight controller, LoRa telemetry, and e
 </td>
 <td width="50%">
 
-### Homelab Infrastructure
+### Homelab & Smart Home
 **Personal Project**
 
-Self-hosted platform with Docker, Traefik, Cloudflare, CrowdSec, and Google OAuth SSO. Custom Next.js dashboard, camera vision pipeline, and MQTT-based home automation.
+Self-hosted platform (Docker, Traefik, Cloudflare, CrowdSec, Google OAuth SSO) with four custom projects:
+
+- **Smart-Garage** — Camera-based garage door position tracking using printed ArUco fiducial markers, with motion-driven polling and a miss ladder that never fabricates positions
+- **Front Door Camera** — Lock-state detection via dual-template normalized cross-correlation (OpenCV NCC), fused with a HA contact sensor; burst recheck on open-to-closed transitions
+- **Tapo Doorbell Sniffer** — MQTT bridge for TP-Link Tapo doorbell press events
+- **SMS Relay** — FastAPI + SQLite SMS ingestion gateway with Cloudflare Tunnel, SMTP forwarding, and live web dashboard
 
 </td>
 </tr>
@@ -110,8 +115,13 @@ End-to-end motor fault detection system. Pipeline: `Simulink simulation → Time
 ### Customer Purchase Recommendation System
 96% accuracy recommendation engine built with **TensorFlow**, deployed on **AWS EC2**. Collaborative filtering approach with real-time inference.
 
-### Home Server Infrastructure
-Self-hosted platform running Docker, Traefik, Cloudflare, CrowdSec, and Google OAuth SSO. Includes custom Next.js dashboard, camera vision pipeline (ArUco markers, template matching), and MQTT-based home automation with Home Assistant integration.
+### Home Server Infrastructure & Smart Home
+Self-hosted platform running Docker, Traefik, Cloudflare, CrowdSec, and Google OAuth SSO. Includes four custom projects:
+
+- **Smart-Garage** — Garage door position tracking via printed ArUco markers read by a camera. Hot-reloaded calibration, motion-driven polling (0.8s moving vs 3.0s idle), and a miss ladder that holds last-known state instead of fabricating positions. MQTT discovery into Home Assistant.
+- **Front Door Camera** — Lock-state detection using dual-template normalized cross-correlation (OpenCV `TM_CCOEFF_NORMED`) over a grayscale ROI crop. Fused with a Home Assistant contact sensor: door-open outranks the camera, open-to-closed triggers a burst recheck every 20s for 60s. Lighting-invariant (NCC scores unchanged under 2x and 0.5x brightness).
+- **Tapo Doorbell Sniffer** — Lightweight MQTT bridge that publishes TP-Link Tapo doorbell press events to a configurable topic with LWT availability.
+- **SMS Relay** — FastAPI + SQLite SMS ingestion gateway. Receives payloads from Android forwarder devices over LAN or public Cloudflare Tunnel, forwards via SMTP email, and provides a live web dashboard.
 
 ---
 
